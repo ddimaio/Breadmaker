@@ -189,7 +189,7 @@ WHERE = {
 }
 WHERE_BY_LABEL = {v: k for k, v in WHERE.items()}
 
-FRACS = {0.25: "¼", 1 / 3: "⅓", 0.5: "½", 2 / 3: "⅔", 0.75: "¾"}
+FRACS = {0.125: "⅛", 0.25: "¼", 1 / 3: "⅓", 0.5: "½", 2 / 3: "⅔", 0.75: "¾"}
 
 
 def qfmt(x):
@@ -258,6 +258,10 @@ def amt_at(ing, idx):
     return a
 
 
+def gtxt(x):
+    return f"{x:.0f}" if x >= 1 else "<1"
+
+
 def amount_texts(ing, idx, cup_ml):
     """-> (metric text, cups/spoons text)"""
     a = amt_at(ing, idx)
@@ -268,11 +272,11 @@ def amount_texts(ing, idx, cup_ml):
     if unit == "g":
         return f"{num(a)} g", fmt_volume(a / d, cup_ml) if d else "—"
     if unit == "ml":
-        grams = f" (≈{a * d:.0f} g)" if d and abs(d - 1) > 0.04 else ""
+        grams = f" (≈{gtxt(a * d)} g)" if d and abs(d - 1) > 0.04 else ""
         return f"{num(a)} ml{grams}", fmt_volume(a, cup_ml)
     if unit in ("tsp", "tbsp"):
         ml = a * (TSP_ML if unit == "tsp" else TBSP_ML)
-        g = f" ≈ {ml * d:.0f} g" if d else ""
+        g = f" ≈ {gtxt(ml * d)} g" if d else ""
         return f"{ml:g} ml{g}", f"{qfmt(a)} {unit}"
     return qfmt(a), ""
 
@@ -805,20 +809,22 @@ BUILTIN = [
        variants={
         "Oven bake (book)": {},
         "Bake in the machine": {
+            "scale_from": "750 g",
             "post": [
                 "Lift out the pan, turn the dough out onto a lightly floured surface and pull the "
                 "kneading paddle off the shaft (use the hook if it sticks). Rinse and dry the pan.",
-                "Knock the dough back, sprinkle over the chopped sage and chopped red onion (1 tbsp each) and knead "
-                "gently to incorporate.",
+                "Knock the dough back, sprinkle over the chopped sage and chopped red onion and knead gently to "
+                "incorporate.",
                 "Brush the inside of the pan (base and sides) with a little olive oil. Without the paddle, the shaft "
                 "will leave a small hole in the base of the focaccia — that's normal.",
                 "Press the dough into the pan in an even layer, right into the corners.",
-                "Poke deep dimples all over with your fingertips. Drizzle over 2 tbsp olive oil, then scatter the "
-                "sliced onion, 5 sage leaves, 2 tsp coarse sea salt and black pepper.",
+                "Poke deep dimples all over with your fingertips. Drizzle over the topping olive oil, then scatter "
+                "the sliced onion, sage leaves, coarse sea salt and black pepper (amounts in the ingredient list).",
                 "Lock the pan back in, close the lid and leave to rise in the (still warm) machine, unplugged, for "
                 "25–30 min, until about doubled.",
-                "Plug in, touch BAKE (program 16), set **35 min** with +TIME/−TIME, touch START/STOP — and start "
-                "the **Stage 2 — Bake** timer in the app.",
+                "Plug in, touch BAKE (program 16), set the time with +TIME/−TIME — **40 min** for 1000 g, "
+                "**35 min** for 750 g, **30 min** for 500 g — touch START/STOP and start the **Stage 2 — Bake** "
+                "timer in the app.",
                 "When done: unplug, oven gloves, lift out the pan, loosen the sides with a soft plastic spatula "
                 "and turn out onto a rack. Pale or soft in the middle? Run BAKE for another 5–10 min.",
                 "Optional: the machine browns from below, so the top stays paler than in an oven. For a golden top, "
@@ -827,11 +833,12 @@ BUILTIN = [
             "notes": "Machine-only version: program 14 Dough, then shape and top the dough in the bread pan, "
                      "rise in the machine and bake with program 16 Bake. It comes out thicker and loaf-shaped "
                      "(about 4–5 cm deep, in the shape of the pan) rather than a thin round, with a softer, paler top. "
-                     "The 35 min bake time is a starting point, so check the first one; the manual lets you add more "
-                     "time with program 16.",
+                     "The bake times (40 / 35 / 30 min) are a starting point, so check the first one; the manual "
+                     "lets you add more time with program 16.",
             "stages": [
                 {"label": "Stage 1 — Dough", "program": 14},
                 {"label": "Stage 2 — Bake", "program": 16, "time_default": 35,
+                 "time_by_size": {"1000 g": 40, "750 g": 35, "500 g": 30},
                  "caption": "Start this after shaping, topping and the 25–30 min rise in the pan."},
             ],
         },
@@ -864,7 +871,7 @@ BUILTIN = [
            "Oven bake (book)": {},
            "Bake in the machine": {
                "program": 8,
-               "sizes": ["1000 g"],
+               "scale_from": "1000 g",
                "blade": True,
                "ingredients": [
         I("Water", "ml", 260, "water", note="add 1 tbsp more if the dough is too firm (depends on the muesli)"),
@@ -879,7 +886,7 @@ BUILTIN = [
         I("Stoned (pitted) dates, chopped", "g", 65, "dates", "beep"),
     ],
                "post": [],
-               "notes": "Machine-baked loaf: program 8 Fruit bread, WEIGHT 1000 g (≈ 925 g in the pan). Sticky "
+               "notes": "Machine-baked loaf: program 8 Fruit bread, WEIGHT = the loaf size you choose (≈ 925 g in the pan at 1000 g). Sticky "
                         "fruit like dates goes straight into the pan at the add-in beep, not in the ingredients box "
                         "(manual). Medium crust. The result is a tall loaf in the shape of the pan rather than the "
                         "book's scored round. Add 1 tbsp more water if the dough looks too firm during the first "
@@ -916,7 +923,7 @@ BUILTIN = [
            "Oven bake (book)": {},
            "Bake in the machine": {
                "program": 1,
-               "sizes": ["1000 g"],
+               "scale_from": "1000 g",
                "ingredients": [
         I("Water", "ml", 260, "water"),
         I("Double (heavy) cream", "ml", 45, "cream"),
@@ -928,7 +935,7 @@ BUILTIN = [
         I("Pumpkin seeds", "g", 25, "pumpkin_seeds", "box"),
     ],
                "post": [],
-               "notes": "Machine-baked loaf: program 1 Basic, WEIGHT 1000 g (≈ 870 g in the pan), medium crust "
+               "notes": "Machine-baked loaf: program 1 Basic, WEIGHT = the loaf size you choose (≈ 870 g in the pan at 1000 g), medium crust "
                         "(dark if you want it crustier, like the book's). The pumpkin seeds are dry, so they go in "
                         "the ingredients box and drop in automatically at the add-in point. You won't get the "
                         "book's floured, slashed top, and the loaf is the shape of the pan.",
@@ -945,9 +952,10 @@ BUILTIN = [
         I("Rolled oats", "g", 45, "rolled_oats"),
         I("Skimmed milk powder", "tbsp", 1.75, "milk_powder"),
         I("Easy bake (rapid-rise) dried yeast", "tsp", 1, "yeast"),
-        I("Cooked wild rice, drained and cooled (from 45 g raw)", "g", 150, "cooked_rice", "lateknead"),
-    ], prep=["Cook 45 g wild rice in boiling salted water as the packet says (wild rice takes 40–60 min). Drain well and "
-             "let it cool. You need about 150 g cooked."], post=[
+        I("Cooked wild rice, drained and cooled", "g", 150, "cooked_rice", note="raw rice roughly triples in weight — cook about a third of this amount raw", where="lateknead"),
+    ], prep=["Cook the wild rice in boiling salted water as the packet says (wild rice takes 40–60 min), then drain "
+             "well and let it cool. It roughly triples in weight: 45 g raw gives the ≈ 150 g cooked used for one "
+             "book-size loaf; for other machine sizes cook about a third of the cooked weight listed."], post=[
         "Lightly oil a 23 × 13 cm (9 × 5 in) loaf tin.",
         "When the dough cycle has finished, turn the dough out onto a lightly floured surface and knock it back gently.",
         "Divide into six equal pieces. Shape each into an oblong mini loaf about 13 cm long, and place them "
@@ -965,7 +973,7 @@ BUILTIN = [
            "Oven bake (book)": {},
            "Bake in the machine": {
                "program": 8,
-               "sizes": ["1000 g"],
+               "scale_from": "1000 g",
                "blade": True,
                "ingredients": [
         I("Water", "ml", 270, "water"),
@@ -978,10 +986,10 @@ BUILTIN = [
         I("Rolled oats", "g", 45, "rolled_oats"),
         I("Skimmed milk powder", "tbsp", 1.75, "milk_powder"),
         I("Easy bake (rapid-rise) dried yeast", "tsp", 1, "yeast"),
-        I("Cooked wild rice, drained and cooled (from 45 g raw)", "g", 150, "cooked_rice", "beep"),
+        I("Cooked wild rice, drained and cooled", "g", 150, "cooked_rice", note="raw rice roughly triples in weight — cook about a third of this amount raw", where="beep"),
     ],
                "post": [],
-               "notes": "Machine-baked loaf: program 8 Fruit bread, WEIGHT 1000 g (≈ 930 g in the pan), medium "
+               "notes": "Machine-baked loaf: program 8 Fruit bread, WEIGHT = the loaf size you choose (≈ 930 g in the pan at 1000 g), medium "
                         "crust. The cooked rice is wet, so it goes straight into the pan at the add-in beep, not in "
                         "the ingredients box (manual). You get one pan-shaped loaf instead of the book's six "
                         "pull-apart mini loaves.",
@@ -1031,7 +1039,7 @@ BUILTIN = [
        variants={
            "Oven bake (book)": {},
            "Bake in the machine": {
-               "sizes": ["750 g"],
+               "scale_from": "750 g",
                "stage2": {"program": 2, "timer_label": "Stage 3 — Bake", "between": [
             "When the dough program ends, switch the machine off (unplug) but leave the biga inside with the lid "
             "closed for **8 hours** — start the **Stage 2 — Biga rest** timer. If you need the machine meanwhile, "
@@ -1048,7 +1056,7 @@ BUILTIN = [
         ],
                "post": [],
                "notes": "Machine-baked loaf: biga as in the book, then the dough ingredients go on top and the "
-                        "loaf is made on program 2 French bread, WEIGHT 750 g (≈ 670 g in the pan), medium crust — "
+                        "loaf is made on program 2 French bread, WEIGHT = the loaf size you choose (≈ 670 g in the pan at 750 g), medium crust — "
                         "olive oil is fine on the French program (the manual's own French bread uses oil). You get "
                         "a pan-shaped loaf with a crisp crust instead of the book's slashed torpedo.",
            },
@@ -1095,7 +1103,7 @@ BUILTIN = [
        variants={
            "Oven bake (book)": {},
            "Bake in the machine": {
-               "sizes": ["1000 g"],
+               "scale_from": "1000 g",
                "stage2": {"program": 2, "timer_label": "Stage 3 — Bake", "between": [
             "When the dough program ends, switch the machine off (unplug) but leave the poolish inside with the lid "
             "closed for **2–8 hours** — longer gives a more sour flavour. Set the time and start the **Stage 2 — "
@@ -1112,7 +1120,7 @@ BUILTIN = [
         ],
                "post": [],
                "notes": "Machine-baked loaf: poolish and rest as in the book, then the dough ingredients go on top "
-                        "and the loaf is made on program 2 French bread, WEIGHT 1000 g (≈ 860 g in the pan), "
+                        "and the loaf is made on program 2 French bread, WEIGHT = the loaf size you choose (≈ 860 g in the pan at 1000 g), "
                         "medium crust — no butter or milk, so it suits the French program. You get a pan-shaped "
                         "loaf instead of the book's floured, cross-slashed round.",
            },
@@ -1166,7 +1174,7 @@ BUILTIN = [
        variants={
            "Oven bake (book)": {},
            "Bake in the machine": {
-               "sizes": ["1000 g"],
+               "scale_from": "1000 g",
                "blade": False,
                "stage2": {"program": 1, "timer_label": "Stage 3 — Bake", "between": [
             "Leave the biga in the machine (lid closed, switched off), or in a large bowl covered with lightly oiled "
@@ -1185,7 +1193,7 @@ BUILTIN = [
         ],
                "post": [],
                "notes": "Machine-baked loaf: biga as in the book, then the dough ingredients go on top and the loaf "
-                        "is made on program 1 Basic, WEIGHT 1000 g (≈ 970 g in the pan), medium crust. Basic rather "
+                        "is made on program 1 Basic, WEIGHT = the loaf size you choose (≈ 970 g in the pan at 1000 g), medium crust. Basic rather "
                         "than French because the dough contains milk (the manual says the French program isn't "
                         "suitable for milk). The dough is very wet, so leave the kneading paddle in rather than "
                         "trying to remove it. You get one open-textured, pan-shaped loaf — not the book's two flat "
@@ -1257,7 +1265,7 @@ BUILTIN = [
        variants={
            "Oven bake (book)": {},
            "Bake in the machine": {
-               "sizes": ["1000 g"],
+               "scale_from": "1000 g",
                "stage2": {"program": 2, "timer_label": "Stage 7 — Bake", "between": [
                     "Finally add the bread dough ingredients:"]},
                "stages": [
@@ -1271,8 +1279,8 @@ BUILTIN = [
         ],
                "post": [],
                "notes": "Machine-baked loaf: the chef and both refreshments as in the book, then the bread dough "
-                        "ingredients go on top and the loaf is made on program 2 French bread, WEIGHT 1000 g "
-                        "(≈ 820 g in the pan), medium crust — no butter or milk, so the French program suits it. "
+                        "ingredients go on top and the loaf is made on program 2 French bread, WEIGHT = the loaf size you choose "
+                        "(≈ 820 g in the pan at 1000 g), medium crust — no butter or milk, so the French program suits it. "
                         "About a third of the flour is rye, below the manual's 50 % threshold for the Whole wheat "
                         "program. You get a pan-shaped loaf instead of the book's twist.",
            },
@@ -1381,6 +1389,42 @@ def all_recipes():
     for r in custom:
         r["builtin"] = False
     return BUILTIN + custom
+
+
+def scale_amt(a, unit, k):
+    """Scale one amount and round it to something you can measure."""
+    if not isinstance(a, (int, float)):
+        return a
+    v = a * k
+    if unit in ("tsp", "tbsp"):
+        step = 0.25 if v >= 0.25 else 0.125
+    elif unit == "ml" and v < 20:
+        step = 1.25 if v >= 1.25 else 0.625
+    elif unit in ("g", "ml"):
+        step = 5 if v >= 20 else 1
+    else:  # pieces
+        step = 0.5 if v < 3 else 1
+    return max(step, round(v / step) * step)
+
+
+def scale_to_machine_sizes(r):
+    """Turn a single-batch recipe into 1000/750/500 g versions.
+
+    The recipe's own quantities are used for the WEIGHT setting given in r["scale_from"];
+    the other sizes are scaled in proportion to the nominal loaf weight."""
+    native = r["scale_from"]
+    base = int(native.split()[0])
+    ks = [int(sz.split()[0]) / base for sz in SIZES3]
+    ings = []
+    for i in r["ingredients"]:
+        a = i["amt"]
+        if isinstance(a, list):
+            a = a[0]
+        amts = [a if k == 1 else scale_amt(a, i["unit"], k) for k in ks]
+        ings.append({**i, "amt": amts if a is not None else None})
+    note = (f" Sizes: the recipe's own quantities are used for {native}; the other sizes are scaled in proportion "
+            f"(× {' / '.join(f'{k:.2g}' for k in ks)} for 1000 / 750 / 500 g).")
+    return {**r, "sizes": SIZES3, "ingredients": ings, "notes": (r.get("notes") or "") + note}
 
 
 # --------------------------------------------------------------------------
@@ -1926,6 +1970,8 @@ def page_bake():
     if r.get("variants"):
         method = st.radio("Method", list(r["variants"]), horizontal=True, key=f"method|{r['name']}")
         r = {**r, **r["variants"][method]}
+        if r.get("scale_from"):
+            r = scale_to_machine_sizes(r)
     p = r["program"]
 
     st.subheader(r["name"])
@@ -1999,7 +2045,8 @@ def page_bake():
         stage_labels = [st_["label"] for st_ in stages]
         k = stage_labels.index(st.radio("Timer for", stage_labels, horizontal=True, key=f"stage|{r['name']}"))
         stg = stages[k]
-        r_t = {**r, "program": stg["program"], "time_default": stg.get("time_default", r.get("time_default")),
+        r_t = {**r, "program": stg["program"],
+               "time_default": stg.get("time_by_size", {}).get(size, stg.get("time_default", r.get("time_default"))),
                "name": f"{r['name']} — {stg['label']}", "ingredients": r["ingredients"] if k == 0 else [],
                "done_title": stg.get("done_title"), "done_msg": stg.get("done_msg"), "events": []}
         if stg.get("caption"):
