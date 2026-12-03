@@ -152,6 +152,8 @@ DENSITY = {
     "muesli": ("Muesli (unsweetened)", 0.40),
     "barley_flour": ("Barley flour", 0.48),
     "beer": ("Beer (flat)", 1.01),
+    "dried_herbs": ("Dried herbs", 0.15),
+    "fresh_herbs": ("Fresh herbs, chopped", 0.25),
     "mustard": ("Wholegrain mustard", 1.05),
     "buckwheat_flour": ("Buckwheat flour", 0.50),
     "rolled_oats": ("Rolled oats", 0.36),
@@ -467,6 +469,25 @@ BUILTIN = [
              "500 g loaf is the Small scaled by 0.77. Program 1 Basic, medium crust, as the book says. Mustard, salt "
              "and sugar go in with the beer and oil (manual's order); milk powder on top of the flour. Great with "
              "cheese and pickles."),
+    R("Garlic and herb walnut bread", "Bread", 1, SIZES3, [
+        I("Milk", "ml", [185, 150, 110], "milk"),
+        I("Water", "ml", [105, 60, 45], "water"),
+        I("Extra virgin olive oil", "ml", [45, 30, 22.5], "oil"),
+        I("Salt", "ml", [7.5, 5, 3.75], "salt"),
+        I("Granulated sugar", "ml", [10, 7.5, 6.25], "sugar"),
+        I("Unbleached white bread flour", "g", [450, 325, 245], "bread_flour"),
+        I("Rolled oats", "g", [50, 40, 30], "rolled_oats"),
+        I("Chopped walnuts", "g", [50, 40, 30], "walnuts"),
+        I("Garlic cloves, finely chopped", "pcs", [1.5, 1, 0.75]),
+        I("Dried oregano", "ml", [7.5, 5, 3.75], "dried_herbs"),
+        I("Chopped fresh basil", "ml", [10, 5, 3.75], "fresh_herbs"),
+        I("Easy bake (rapid-rise) dried yeast", "ml", [5, 2.5, 2.5], "yeast"),
+    ], notes="Adapted from a bread machine cookbook (Savoury breads, p. 145). The book's Medium (≈ 915 g) is used "
+             "for 1000 g and its Small (≈ 665 g) for 750 g; its Large (≈ 1.06 kg) is over the 1000 g limit, so the "
+             "500 g loaf is the Small scaled by 0.75 (yeast kept at ½ tsp). Program 1 Basic, medium crust, as the "
+             "book says. The walnuts, garlic and herbs go in with the flour at the start, as in the book. Salt and "
+             "sugar go in with the liquids (manual's order). Contains milk and fresh garlic — don't use the delay "
+             "timer."),
     R("Sesame bread", "Bread", 1, SIZES3, [
         I("Water", "ml", [320, 250, 160], "water"),
         I("Salt", "g", [8, 6, 4], "salt"),
