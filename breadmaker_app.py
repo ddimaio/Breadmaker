@@ -1306,6 +1306,38 @@ BUILTIN = [
                         "program. You get a pan-shaped loaf instead of the book's twist.",
            },
        }),
+    R("Lingue di pizza (scrocchiarelle rosse), no yeast", "Dough", 13, SINGLE, [
+        I("Water", "ml", 320, "water"),
+        I("Extra virgin olive oil", "g", 20, "oil"),
+        I("Salt", "g", 10, "salt"),
+        I("Tipo 00 flour", "g", 500, "plain_flour"),
+        I("Tomato passata, to taste (a few spoonfuls)", "pcs", None, where="after"),
+        I("Dried oregano, to taste", "pcs", None, where="after"),
+        I("Extra virgin olive oil, for greasing and drizzling", "pcs", None, where="after"),
+    ], time_default=15,
+       stages=[
+           {"label": "Stage 1 — Knead", "program": 13, "time_default": 15},
+           {"label": "Stage 2 — Rest", "program": 13, "fixed_min": 10, "phase_name": "Dough resting",
+            "done_title": "Rested — roll out the strips", "done_msg": "Divide into 9 pieces and roll thin.",
+            "caption": "Start this when the dough comes out of the machine and is covered."},
+       ],
+       post=[
+        "The dough should be smooth and even. If it's sticky, knead in a little flour; if it's too dry, a drop of "
+        "water.",
+        "Cover the dough and leave it to rest 10 min — start the **Stage 2 — Rest** timer.",
+        "Line a baking tray with baking paper and grease it with oil. Preheat a conventional (non-fan) oven to "
+        "250 °C, with a shelf at the lowest position.",
+        "Divide the dough into 9 pieces of about 90 g. On a well-floured surface (or with a pasta machine) roll "
+        "each into a long, thin strip 2–3 mm thick — thicker strips turn rubbery when baked.",
+        "Lay the strips on the tray. Spread a few spoonfuls of passata over them, drizzle with olive oil and "
+        "sprinkle with oregano.",
+        "Bake on the lowest shelf at 250 °C for about 15–17 min, until the edges are golden and crisp.",
+    ], notes="Italian recipe for crisp tomato pizza strips, made without yeast; makes about 9. The machine only "
+             "kneads: program 13 Knead for 15 min (≈ 850 g of dough — within the 1000 g limit), then shaping, "
+             "topping and baking are done in the oven. No yeast, so no rise and no delay needed — liquids and salt "
+             "go in first, flour on top (manual's order). Too thin and flat to bake in the machine. Tips: for a "
+             "richer version add mozzarella, olives or anchovies halfway through baking; for a more rustic one "
+             "replace half the 00 flour with wholemeal flour."),
     R("Pasta dough", "Dough", 14, SINGLE, [
         I("Water", "ml", 260, "water"),
         I("Flour", "g", 400, "plain_flour"),
@@ -1545,6 +1577,11 @@ def build_steps(r, idx, size, crust, cup):
     S.append(setting + ".")
     if r.get("stage1_steps"):
         S += r["stage1_steps"]
+    elif p in USER_TIME:
+        t = r.get("time_default") or USER_TIME[p][2]
+        S.append(f"Set the time with +TIME/−TIME to **{t} min** (the same as the app's timer slider) and confirm "
+                 "with START/STOP.")
+        S.append("Tap START/STOP to start, and **Start timer** in the app at the same moment.")
     else:
         if p != 17:
             S.append("Read the total time on the LCD and enter it in the timer box below.")
