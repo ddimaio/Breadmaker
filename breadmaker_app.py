@@ -1340,6 +1340,91 @@ BUILTIN = [
              "go in first, flour on top (manual's order). Too thin and flat to bake in the machine. Tips: for a "
              "richer version add mozzarella, olives or anchovies halfway through baking; for a more rustic one "
              "replace half the 00 flour with wholemeal flour."),
+    R("Mocha panettone", "Dough", 14, SINGLE, [
+        I("Hot water (for the coffee)", "ml", 30, "water", note="dissolve the coffee in it first"),
+        I("Instant coffee powder", "tbsp", 2, "coffee_granules"),
+        I("Milk", "ml", 150, "milk"),
+        I("Egg", "pcs", 1),
+        I("Egg yolks", "pcs", 2),
+        I("Salt", "ml", 2.5, "salt"),
+        I("Caster (superfine) sugar", "g", 75, "caster_sugar"),
+        I("Butter, softened", "g", 75, "butter"),
+        I("Unbleached white bread flour, sifted with the cocoa", "g", 400, "bread_flour"),
+        I("Cocoa powder (unsweetened)", "tbsp", 1, "cocoa"),
+        I("Ground cinnamon", "tsp", 1, "spice"),
+        I("Easy bake (rapid-rise) dried yeast", "ml", 7.5, "yeast"),
+        I("Plain continental chocolate, coarsely chopped", "g", 115, "chocolate", "after"),
+        I("Pine nuts, lightly toasted", "tbsp", 3, "pine_nuts", "after"),
+        I("Melted butter, for glazing", "pcs", None, where="after"),
+    ], prep=["In a small bowl dissolve the instant coffee in 30 ml (2 tbsp) hot water.",
+             "Lightly toast the pine nuts and coarsely chop the chocolate."],
+       post=[
+        "Cook's tip: the dough is rich and may need longer than the machine's rise. If it hasn't risen much at the end "
+        "of the cycle, leave it in the machine, switched off with the lid closed, for another 30 min — **Stage 2 — "
+        "Extra rise** timer.",
+        "Lightly oil a 15 cm (6 in) deep cake tin or soufflé dish. Line it with a double sheet of baking parchment "
+        "7.5 cm (3 in) wider than the depth of the tin, so the excess forms a collar above the rim.",
+        "Turn the dough out onto a lightly floured surface and knock it back gently. Gently knead in the chocolate and "
+        "pine nuts and shape into a ball. Cover with lightly oiled cling film and rest 5 min.",
+        "Shape into a plump round the same diameter as the tin and place it in the base. Cover with oiled cling film "
+        "and leave in a slightly warm place 45–60 min, until the dough has almost reached the top of the paper "
+        "collar — **Stage 3 — Rise in the tin** timer.",
+        "Meanwhile preheat the oven to 200 °C (fan ≈ 180 °C) / 400 °F / Gas 6.",
+        "Brush the top with melted butter and cut a deep cross in it. Bake about 10 min.",
+        "Reduce to 180 °C (fan ≈ 160 °C) / 350 °F / Gas 4 and bake 30–35 min more, until evenly golden and a metal "
+        "skewer pushed into the centre comes out clean.",
+        "Leave in the tin 5–10 min, then turn out onto a wire rack and leave until completely cold before slicing.",
+    ], notes="Adapted from a bread machine cookbook (Sweet breads and yeast cakes). Serves 8–10. ≈ 810 g of dough "
+             "(≈ 950 g with the chocolate and pine nuts) — within the 1000 g limit, so no rescaling. The machine makes "
+             "the dough on program 14 Dough; the chocolate and pine nuts are kneaded in by hand afterwards, then it "
+             "rises and bakes in a collared tin in the oven. Liquids, salt, sugar and butter go in first, then the "
+             "flour and cocoa sifted together, the cinnamon, and the yeast in a hollow (manual's order). Part of the "
+             "ingredient list in the photo was hard to read: milk 150 ml (5 fl oz), 1 egg plus 2 yolks, and 75 g "
+             "(6 tbsp) caster sugar are my reading — check them against the book. Contains egg and milk — no delay "
+             "timer.",
+       stages=[
+           {"label": "Stage 1 — Dough", "program": 14, "done_title": "Dough cycle finished — check the rise"},
+           {"label": "Stage 2 — Extra rise", "program": 14, "fixed_min": 30, "phase_name": "Extra rise in the machine",
+            "done_title": "Extra rise done — knead in chocolate & pine nuts",
+            "caption": "Only if the dough hasn't risen much by the end of the cycle (cook's tip)."},
+           {"label": "Stage 3 — Rise in the tin", "program": 14, "fixed_min": 60, "phase_name": "Rising in the tin",
+            "done_title": "Check the rise — glaze, cut a cross and bake",
+            "done_msg": "It should almost reach the top of the paper collar (45–60 min).",
+            "caption": "Start when the shaped dough goes into the collared tin."},
+       ],
+       variants={
+           "Oven bake (book)": {},
+           "Bake in the machine": {
+               "program": 4,
+               "scale_from": "1000 g",
+               "ingredients": [
+        I("Hot water (for the coffee)", "ml", 30, "water", note="dissolve the coffee in it first"),
+        I("Instant coffee powder", "tbsp", 2, "coffee_granules"),
+        I("Milk", "ml", 150, "milk"),
+        I("Egg", "pcs", 1),
+        I("Egg yolks", "pcs", 2),
+        I("Salt", "ml", 2.5, "salt"),
+        I("Caster (superfine) sugar", "g", 75, "caster_sugar"),
+        I("Butter, softened", "g", 75, "butter"),
+        I("Unbleached white bread flour, sifted with the cocoa", "g", 400, "bread_flour"),
+        I("Cocoa powder (unsweetened)", "tbsp", 1, "cocoa"),
+        I("Ground cinnamon", "tsp", 1, "spice"),
+        I("Easy bake (rapid-rise) dried yeast", "ml", 7.5, "yeast"),
+        I("Plain continental chocolate, coarsely chopped", "g", 115, "chocolate", "beep"),
+        I("Pine nuts, lightly toasted", "tbsp", 3, "pine_nuts", "beep"),
+    ],
+               "stages": None,
+               "post": [],
+               "notes": "Machine-baked loaf: program 4 Sweet bread (the manual's program for breads with chocolate "
+                        "and lots of sugar, fat and egg — a longer rise suits this rich dough), WEIGHT = the loaf size "
+                        "you choose (≈ 950 g in the pan at 1000 g), light or medium crust — the sugar darkens it. The "
+                        "chocolate and pine nuts go straight into the pan at the add-in beep. You get a pan-shaped "
+                        "loaf rather than a tall domed panettone. If the crust gets too dark, the manual suggests "
+                        "stopping the program 5–10 min early and leaving it 20 min in the machine with the lid "
+                        "closed. Milk, egg-yolk and sugar amounts are my reading of a partly unclear photo — check "
+                        "them against the book.",
+           },
+       }),
     R("Pasta dough", "Dough", 14, SINGLE, [
         I("Water", "ml", 260, "water"),
         I("Flour", "g", 400, "plain_flour"),
@@ -1457,8 +1542,8 @@ def scale_amt(a, unit, k):
         step = 1.25 if v >= 1.25 else 0.625
     elif unit in ("g", "ml"):
         step = 5 if v >= 20 else 1
-    else:  # pieces
-        step = 0.5 if v < 3 else 1
+    else:  # pieces (eggs, cloves…): whole ones where possible
+        step = 1 if v >= 1 else 0.5
     return max(step, round(v / step) * step)
 
 
