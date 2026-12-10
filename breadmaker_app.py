@@ -1394,7 +1394,55 @@ BUILTIN = [
        ],
        variants={
            "Oven bake (book)": {},
-           "Bake in the machine": {
+           "Machine, two rises": {
+               "scale_from": "1000 g",
+               "after_in_pan": True,
+               "post": [
+                "Cook's tip: the dough is rich and may need longer than the machine's rise. If it hasn't risen much "
+                "at the end of the cycle, leave it in the machine, switched off with the lid closed, for another "
+                "30 min — **Stage 2 — Extra rise** timer.",
+                "Lift out the pan and turn the dough out onto a lightly floured surface. Pull the kneading paddle off "
+                "the shaft (use the hook if it sticks). Wipe the pan clean and brush the inside with melted butter.",
+                "Knock the dough back gently, knead in the chocolate and pine nuts and shape into a ball. Cover with "
+                "lightly oiled cling film and rest 5 min.",
+                "Shape into a smooth oval the length of the pan and place it in the pan, seam underneath. Without the "
+                "paddle, the shaft leaves a small hole in the base — that's normal.",
+                "Lock the pan back in, close the lid and leave to rise in the switched-off (still warm) machine "
+                "45–60 min, until about doubled — **Stage 3 — Second rise** timer. It shouldn't come above the rim "
+                "of the pan.",
+                "Brush the top with melted butter and cut a shallow cross in it.",
+                "Plug in, touch BAKE (program 16), set the time with +TIME/−TIME — **50 min** for 1000 g, **45 min** "
+                "for 750 g, **40 min** for 500 g — touch START/STOP and start the **Stage 4 — Bake** timer.",
+                "When done, push a metal skewer into the centre: it should come out clean. If not, run BAKE for "
+                "another 5–10 min.",
+                "Unplug, lift out the pan with oven gloves and leave 5–10 min, then turn out onto a wire rack and leave "
+                "until completely cold before slicing.",
+               ],
+               "stages": [
+                   {"label": "Stage 1 — Dough", "program": 14, "done_title": "Dough cycle finished — check the rise"},
+                   {"label": "Stage 2 — Extra rise", "program": 14, "fixed_min": 30,
+                    "phase_name": "Extra rise in the machine",
+                    "done_title": "Extra rise done — knead in chocolate & pine nuts",
+                    "caption": "Only if the dough hasn't risen much by the end of the cycle (cook's tip)."},
+                   {"label": "Stage 3 — Second rise", "program": 14, "fixed_min": 60,
+                    "phase_name": "Second rise in the pan",
+                    "done_title": "Check the rise — glaze, cut a cross and bake",
+                    "done_msg": "It should be about doubled (45–60 min), not above the rim.",
+                    "caption": "Start when the shaped dough is back in the pan with the lid closed."},
+                   {"label": "Stage 4 — Bake", "program": 16, "time_default": 50,
+                    "time_by_size": {"1000 g": 50, "750 g": 45, "500 g": 40},
+                    "caption": "Start when you touch START on program 16 Bake."},
+               ],
+               "notes": "Two rises, like the book, but all in the machine: program 14 Dough for the first rise, then "
+                        "the chocolate and pine nuts are kneaded in by hand, the dough is shaped back into the pan "
+                        "(paddle removed) for a second rise in the switched-off machine, and it bakes on program 16 "
+                        "Bake. Loaf sizes 1000 / 750 / 500 g (≈ 950 g in the pan at 1000 g, chocolate included). The "
+                        "bake times (50 / 45 / 40 min) are my estimate, so check the first one with a skewer — the "
+                        "manual lets you add more time with program 16. The machine browns from below, so the top "
+                        "stays paler than in the oven. Milk, egg-yolk and sugar amounts are my reading of a partly "
+                        "unclear photo — check them against the book.",
+           },
+           "Machine, one cycle (quicker)": {
                "program": 4,
                "scale_from": "1000 g",
                "ingredients": [
@@ -2153,7 +2201,7 @@ def page_bake():
             + f'</div><div class="ing-when">{html.escape(when)}</div>'
             + (f'<div class="ing-note">{html.escape(ing["note"])}</div>' if ing.get("note") else "")
             + "</div>")
-        if ing.get("where", "pan") not in ("prep", "after") or p in (9, 15):
+        if ing.get("where", "pan") not in ("prep", "after") or p in (9, 15) or r.get("after_in_pan"):
             total += est_grams(ing, idx)
     st.markdown('<div class="ing-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
     cup_name = {240: "US cup 240 ml", 250: "metric cup 250 ml"}.get(CUP, f"cup {CUP} ml")
